@@ -1,0 +1,594 @@
+/* Banking Theme Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.main-content {
+    min-height: calc(100vh - 76px - 70px);
+    /* navbar + footer */
+}
+
+.wizard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Step Indicator - Compact version */
+.step-indicator-compact {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.steps-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.steps-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.steps-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.steps-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+.step-badge {
+    min-width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #e9ecef;
+    color: #6c757d;
+    flex-shrink: 0;
+}
+
+.step-badge.active {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    transform: scale(1.1);
+}
+
+.step-badge.completed {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+}
+
+.step-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Step Counter */
+.step-counter {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+}
+
+.step-counter .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Step Indicator - Old version (remove) */
+.step-indicator {
+    display: none;
+}
+
+/* Step Card */
+.step-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.step-card .card-header {
+    padding: 1.5rem;
+}
+
+.step-card .card-body {
+    background: white;
+}
+
+/* Form Elements */
+.form-control,
+.form-select {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Sidebar */
+.feature-list .feature-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.feature-list .feature-item i {
+    margin-right: 10px;
+    width: 20px;
+}
+
+/* Info Panel */
+.info-panel {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+.info-panel h6 {
+    color: white;
+}
+
+.info-panel p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Alerts */
+.alert-info {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.alert-info i {
+    color: white;
+}
+
+/* Navbar */
+.navbar-brand img {
+    border: 2px solid white;
+}
+
+/* Footer */
+footer {
+    background: #343a40;
+    margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .step-indicator {
+        flex-wrap: wrap;
+    }
+
+    .step-line {
+        display: none;
+    }
+
+    .step {
+        margin: 5px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-card {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Range Slider */
+#rangeInput {
+    -webkit-appearance: none;
+    height: 8px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    outline: none;
+}
+
+#rangeInput::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+#rangeInput::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Result Page */
+.result-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.result-icon.approved {
+    color: #28a745;
+}
+
+.result-icon.rejected {
+    color: #dc3545;
+}
+
+.calculations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.calculation-item {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.calculation-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.calc-icon {
+    font-size: 2rem;
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.calc-content h6 {
+    color: #6c757d;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.calc-content p {
+    margin-bottom: 0.25rem;
+}
+
+.calc-content small {
+    color: #adb5bd;
+}
+
+/* Details Section */
+.details-section {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.detail-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 0.95rem;
+}
+
+.detail-list li:last-child {
+    border-bottom: none;
+}
+
+.detail-list strong {
+    color: #667eea;
+    min-width: 150px;
+    display: inline-block;
+}
+
+/* ===== DARK MODE STYLES ===== */
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    color: white;
+    border: none;
+    background: transparent;
+    padding: 0.5rem;
+    margin: 0 0.5rem;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Body Dark Mode */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e0e0e0;
+}
+
+/* Dark Mode - Navbar */
+.navbar.dark-mode {
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 100%) !important;
+}
+
+/* Dark Mode - Main Content */
+.main-content.dark-mode {
+    background: #1a1a2e;
+}
+
+/* Dark Mode - Sidebar */
+.bg-light.dark-mode {
+    background: #252545 !important;
+}
+
+.bg-light.dark-mode .text-primary {
+    color: #a8e6ff !important;
+}
+
+.bg-light.dark-mode .text-muted {
+    color: #b0b0b0 !important;
+}
+
+.bg-light.dark-mode .feature-item {
+    color: #d0d0d0;
+}
+
+/* Dark Mode - Cards */
+.step-card.dark-mode,
+.result-card.dark-mode {
+    background: #252545;
+    border-color: #3a3a5a;
+}
+
+.step-card.dark-mode .card-header {
+    background: linear-gradient(135deg, #4a5a9a 0%, #5a3a7a 100%) !important;
+}
+
+.step-card.dark-mode .card-body {
+    background: #252545;
+}
+
+.result-card.dark-mode {
+    background: #252545;
+}
+
+/* Dark Mode - Step Indicator */
+.step-indicator-compact.dark-mode {
+    background: #252545;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.steps-scroll.dark-mode::-webkit-scrollbar-track {
+    background: #404060;
+}
+
+.step-badge.dark-mode.pending {
+    background: #404060;
+    color: #a0a0c0;
+}
+
+.step-badge.dark-mode.active {
+    background: linear-gradient(135deg, #2dd97d, #1ba86d);
+    color: white;
+}
+
+.step-badge.dark-mode.completed {
+    background: linear-gradient(135deg, #4a7fff, #3a4aaa);
+    color: white;
+}
+
+/* Dark Mode - Forms */
+.form-control.dark-mode,
+.form-select.dark-mode {
+    background: #353560;
+    color: #e0e0e0;
+    border-color: #4a4a7a;
+}
+
+.form-control.dark-mode:focus,
+.form-select.dark-mode:focus {
+    background: #353560;
+    color: #e0e0e0;
+    border-color: #7a8aff;
+    box-shadow: 0 0 0 0.2rem rgba(122, 138, 255, 0.25);
+}
+
+/* Dark Mode - Buttons */
+.btn-outline-secondary.dark-mode {
+    color: #a8e6ff;
+    border-color: #a8e6ff;
+}
+
+.btn-outline-secondary.dark-mode:hover {
+    background: #a8e6ff;
+    color: #1a1a2e;
+}
+
+/* Dark Mode - Alerts */
+.alert-info.dark-mode {
+    background: linear-gradient(135deg, #2a5a9a 0%, #1a3a7a 100%);
+    color: #d0e0ff;
+    border-color: #3a5aaa;
+}
+
+.alert-info.dark-mode i {
+    color: #d0e0ff;
+}
+
+.alert-success.dark-mode {
+    background: linear-gradient(135deg, #2a5a2a 0%, #1a3a1a 100%);
+    color: #a0e0a0;
+    border-color: #3a6a3a;
+}
+
+.alert-warning.dark-mode {
+    background: linear-gradient(135deg, #5a4a2a 0%, #3a2a1a 100%);
+    color: #f0d0a0;
+    border-color: #6a5a3a;
+}
+
+/* Dark Mode - Info Panel */
+.info-panel.dark-mode {
+    background: linear-gradient(135deg, #5a3a8a 0%, #4a2a7a 100%);
+}
+
+.info-panel.dark-mode h6 {
+    color: #d0d0ff;
+}
+
+.info-panel.dark-mode p {
+    color: #c0c0e0;
+}
+
+/* Dark Mode - Calculation Items */
+.calculation-item.dark-mode {
+    background: #353560;
+    color: #e0e0e0;
+}
+
+.calculation-item.dark-mode h6 {
+    color: #a8b8ff;
+}
+
+.calc-icon.dark-mode {
+    color: #7a9aff;
+}
+
+/* Dark Mode - Details Section */
+.details-section.dark-mode {
+    background: #353560;
+    color: #e0e0e0;
+}
+
+.detail-list.dark-mode li {
+    border-bottom-color: #4a4a7a;
+}
+
+.detail-list.dark-mode strong {
+    color: #a8b8ff;
+}
+
+/* Dark Mode - Footer */
+footer.dark-mode {
+    background: #0f0f23;
+}
+
+/* Dark Mode - Text Colors */
+.text-primary.dark-mode {
+    color: #a8e6ff !important;
+}
+
+.text-secondary.dark-mode {
+    color: #b8c8ff !important;
+}
+
+.text-muted.dark-mode {
+    color: #808090 !important;
+}
+
+.text-success.dark-mode {
+    color: #4dd97d !important;
+}
+
+.text-danger.dark-mode {
+    color: #ff8a8a !important;
+}
+
+/* Dark Mode - Progress  Bar */
+.progress.dark-mode {
+    background: #353560;
+}
+
+/* Dark Mode - Smooth Transition */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* Dark Mode - Step Counter */
+.step-counter.dark-mode {
+    background: linear-gradient(135deg, #5a6aaa 0%, #6a3aaa 100%);
+}
+
+/* Dark Mode Range Input */
+#rangeInput.dark-mode {
+    background: linear-gradient(135deg, #5a7aff 0%, #6a4aaa 100%);
+}
+
+#rangeInput.dark-mode::-webkit-slider-thumb {
+    background: #252545;
+    border-color: #7a9aff;
+}
+
+#rangeInput.dark-mode::-moz-range-thumb {
+    background: #252545;
+    border-color: #7a9aff;
+}

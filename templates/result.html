@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <style>
+        /* ===== PRINT SETTINGS ===== */
+        @page {
+            size: A4 landscape;
+            margin: 8mm;
+        }
+
+        /* ===== PRINT MODE ===== */
+        @media print {
+
+            /* Reset */
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                font-size: 11px;
+                line-height: 1.3;
+            }
+
+            /* Hide unwanted */
+            nav,
+            footer,
+            .btn {
+                display: none !important;
+            }
+
+            /* Container full width */
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            /* Card clean */
+            .result-card {
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            .card-body {
+                padding: 8px !important;
+            }
+
+            /* Titles */
+            h2 {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+
+            h3 {
+                font-size: 16px;
+                margin-bottom: 5px;
+            }
+
+            h5 {
+                font-size: 13px;
+                margin-bottom: 4px;
+            }
+
+            h6 {
+                font-size: 12px;
+                margin-bottom: 3px;
+            }
+
+            /* Reduce spacing */
+            p {
+                margin: 2px 0 !important;
+            }
+
+            li {
+                margin-bottom: 2px;
+            }
+
+            hr {
+                margin: 6px 0 !important;
+            }
+
+            /* ===== GRID FIX (IMPORTANT) ===== */
+            .row {
+                display: flex !important;
+                flex-wrap: wrap !important;
+            }
+
+            .col-md-6 {
+                width: 50% !important;
+                padding: 5px !important;
+            }
+
+            /* ===== CALCULATIONS INLINE ===== */
+            .calculations-grid {
+                display: flex !important;
+                justify-content: space-between;
+                gap: 10px;
+                margin-bottom: 5px;
+            }
+
+            .calculation-item {
+                width: 32%;
+                padding: 5px;
+            }
+
+            /* Icons small */
+            .result-icon i {
+                font-size: 30px !important;
+            }
+
+            .calc-icon i {
+                font-size: 14px !important;
+            }
+
+            /* Detail list compact */
+            .detail-list {
+                padding-left: 10px;
+            }
+
+            /* Avoid breaking */
+            .result-card,
+            .calculation-item,
+            .detail-list {
+                page-break-inside: avoid;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <!-- <img src="https://via.placeholder.com/40x40?text=SB" alt="SecureBank Logo" class="me-2 rounded-circle"> -->
+                <span>SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}"><i class="fas fa-home"></i>
+                            Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-calculator"></i> Loan
+                            Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-phone"></i> Contact</a></li>
+                    <li class="nav-item">
+                        <button id="darkModeToggle" class="dark-mode-toggle" title="Switch to Dark Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="text-center mb-5">
+                        <h2 class="text-primary"><i class="fas fa-chart-pie"></i> Loan Prediction Result</h2>
+                        <p class="text-muted">Complete Application Review</p>
+                    </div>
+
+                    <div class="result-card card shadow-lg border-0">
+                        <!-- Result Section -->
+                        <div class="card-body p-5">
+                            {% if result == "Approved" %}
+                            <div class="text-center mb-5">
+                                <div class="result-icon approved mb-4">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3 class="text-success mb-3">🎉 Congratulations!</h3>
+                                <p class="lead text-muted mb-4">Your loan application has been <strong>approved</strong>
+                                    based on our analysis.</p>
+                                <div class="alert alert-success">
+                                    <i class="fas fa-info-circle"></i> You can proceed with the next steps in your loan
+                                    process.
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="text-center mb-5">
+                                <div class="result-icon rejected mb-4">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <h3 class="text-danger mb-3">Application Status</h3>
+                                <p class="lead text-muted mb-4">Your loan application has been <strong>rejected</strong>
+                                    at this time.</p>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-lightbulb"></i> Consider improving your credit score or providing
+                                    additional collateral for better chances.
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <hr class="my-5">
+
+                            <!-- Calculations Section -->
+                            <h5 class="text-primary mb-4"><i class="fas fa-calculator"></i> Key Calculations</h5>
+                            <div class="calculations-grid">
+                                <div class="calculation-item">
+                                    <div class="calc-icon">
+                                        <i class="fas fa-percentage"></i>
+                                    </div>
+                                    <div class="calc-content">
+                                        <h6>DTI Ratio</h6>
+                                        <p class="h4 text-primary">{{ "%.2f"|format(dti) }}</p>
+                                        <small class="text-muted">Loan Amount / (Total Income + 1)</small>
+                                    </div>
+                                </div>
+                                <div class="calculation-item">
+                                    <div class="calc-icon">
+                                        <i class="fas fa-square-root-alt"></i>
+                                    </div>
+                                    <div class="calc-content">
+                                        <h6>DTI Ratio Squared</h6>
+                                        <p class="h4 text-info">{{ "%.2f"|format(dti_sq) }}</p>
+                                        <small class="text-muted">Used in risk modeling</small>
+                                    </div>
+                                </div>
+                                <div class="calculation-item">
+                                    <div class="calc-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="calc-content">
+                                        <h6>Credit Score Squared</h6>
+                                        <p class="h4 text-warning">{{ "%.0f"|format(credit_sq) }}</p>
+                                        <small class="text-muted">Emphasizes score impact</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-5">
+
+                            <!-- Application Details Section -->
+                            <h5 class="text-primary mb-4"><i class="fas fa-file-alt"></i> Application Details</h5>
+                            <div class="details-section">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <h6 class="text-secondary">Personal Information</h6>
+                                        <ul class="detail-list">
+                                            <li><strong>Age:</strong> {{ data.age }} years</li>
+                                            <li><strong>Dependents:</strong> {{ data.dependents }}</li>
+                                            <li><strong>Gender:</strong> {{ data.gender }}</li>
+                                            <li><strong>Marital Status:</strong> {{ data.marital }}</li>
+                                            <li><strong>Education:</strong> {{ data.education }}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <h6 class="text-secondary">Financial Information</h6>
+                                        <ul class="detail-list">
+                                            <li><strong>Applicant Income:</strong> ₹{{ "{:,.0f}".format(data.income) }}
+                                            </li>
+                                            <li><strong>Coapplicant Income:</strong> ₹{{
+                                                "{:,.0f}".format(data.co_income) }}</li>
+                                            <li><strong>Total Income:</strong> ₹{{ "{:,.0f}".format(data.income +
+                                                data.co_income) }}</li>
+                                            <li><strong>Credit Score:</strong> {{ "{:,.0f}".format(data.credit_score) }}
+                                            </li>
+                                            <li><strong>Existing Loans:</strong> {{ data.existing_loans }}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <h6 class="text-secondary">Loan Details</h6>
+                                        <ul class="detail-list">
+                                            <li><strong>Loan Amount:</strong> ₹{{ "{:,.0f}".format(data.loan_amount) }}
+                                            </li>
+                                            <li><strong>Loan Term:</strong> {{ data.loan_term }} months</li>
+                                            <li><strong>Loan Purpose:</strong> {{ data.loan_purpose }}</li>
+                                            <li><strong>Collateral Value:</strong> ₹{{ "{:,.0f}".format(data.collateral)
+                                                }}</li>
+                                            <li><strong>Savings:</strong> ₹{{ "{:,.0f}".format(data.savings) }}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <h6 class="text-secondary">Employment & Location</h6>
+                                        <ul class="detail-list">
+                                            <li><strong>Employment Status:</strong> {{ data.employment }}</li>
+                                            <li><strong>Employer Category:</strong> {{ data.employer_category }}</li>
+                                            <li><strong>Property Area:</strong> {{ data.property_area }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-5">
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="{{ url_for('reset') }}" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-redo"></i> Apply Again
+                                </a>
+                                <button class="btn btn-outline-secondary btn-lg" onclick="window.print()">
+                                    <i class="fas fa-print"></i> Print Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 SecureBank. All rights reserved. | <i class="fas fa-lock"></i> Secure & Private
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Loan Predictor - Banking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <!-- <img src="https://via.placeholder.com/40x40?text=SB" alt="SecureBank Logo" class="me-2 rounded-circle"> -->
+                <span>SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}"><i class="fas fa-home"></i>
+                            Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-calculator"></i> Loan
+                            Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}"><i
+                                class="fas fa-info-circle"></i> About</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}#contact"><i class="fas fa-phone"></i> Contact</a></li> -->
+                    <li class="nav-item">
+                        <button id="darkModeToggle" class="dark-mode-toggle" title="Switch to Dark Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="row min-vh-100">
+                <!-- Sidebar -->
+                <div class="col-lg-3 bg-light p-4 d-none d-lg-block">
+                    <h5 class="text-primary mb-4"><i class="fas fa-shield-alt"></i> Secure & Fast</h5>
+                    <p class="text-muted">Get instant loan approval predictions with our AI-powered system.</p>
+                    <div class="feature-list">
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-lock text-success"></i>
+                            <span>Bank-level Security</span>
+                        </div>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-clock text-info"></i>
+                            <span>Quick Results</span>
+                        </div>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-chart-line text-warning"></i>
+                            <span>Accurate Predictions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-9 p-4">
+                    <div class="wizard-container">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h2 class="text-primary mb-0"><i class="fas fa-file-signature"></i> Loan Application</h2>
+                            <div class="step-counter">
+                                <span>Step <strong>{{ step_num }}</strong> of <strong>{{ total_steps }}</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="progress mb-4" style="height: 6px;">
+                            <div class="progress-bar bg-success" role="progressbar"
+                                data-progress="{{ (step_num / total_steps) * 100 }}" aria-valuenow="{{ step_num }}"
+                                aria-valuemin="0" aria-valuemax="{{ total_steps }}"></div>
+                        </div>
+
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                const progressBar = document.querySelector('.progress-bar');
+                                if (progressBar) {
+                                    const progress = progressBar.getAttribute('data-progress');
+                                    progressBar.style.width = progress + '%';
+                                }
+                            });
+                        </script>
+
+                        <!-- Step Indicator - Compact -->
+                        <!-- <div class="step-indicator-compact mb-5">
+                            <div class="steps-scroll">
+                                {% for i in range(1, total_steps + 1) %}
+                                <div class="step-badge {% if i < step_num %}completed{% elif i == step_num %}active{% else %}pending{% endif %}" 
+                                     title="{{ all_steps[i-1].label }}">
+                                    {{ i }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div> -->
+
+                        <!-- Step Content -->
+                        <div class="step-card card shadow-lg border-0">
+                            <div class="card-header bg-gradient-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-{{ get_icon(step.id) }}"></i> {{ step.label }}</h5>
+                            </div>
+                            <div class="card-body p-5">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <p class="lead text-muted mb-4">{{ step.desc }}</p>
+                                        {% if step.calc_info %}
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle"></i> <strong>Calculation Insight:</strong> {{
+                                            step.calc_info }}
+                                        </div>
+                                        {% endif %}
+
+                                        <form method="post" class="mt-4">
+                                            <div class="form-group mb-4">
+                                                {% if step.type == 'number' %}
+                                                <label class="form-label fw-bold">{{ step.label }}</label>
+                                                <input type="number" name="value" class="form-control form-control-lg"
+                                                    min="{{ step.min }}" max="{{ step.get('max', '') }}"
+                                                    value="{{ previous_value if previous_value else step.value }}"
+                                                    required>
+                                                {% elif step.type == 'range' %}
+                                                <label class="form-label fw-bold">{{ step.label }}: <span
+                                                        id="rangeValue">{{ previous_value if previous_value else
+                                                        step.value }}</span></label>
+                                                <input type="range" name="value" class="form-range" min="{{ step.min }}"
+                                                    max="{{ step.max }}"
+                                                    value="{{ previous_value if previous_value else step.value }}"
+                                                    id="rangeInput">
+                                                {% elif step.type == 'select' %}
+                                                <label class="form-label fw-bold">{{ step.label }}</label>
+                                                <select name="value" class="form-select form-select-lg" required>
+                                                    <option value="" disabled {% if not previous_value %}selected{%
+                                                        endif %}>Choose an option</option>
+                                                    {% for option in step.options %}
+                                                    <option value="{{ option }}" {% if previous_value==option
+                                                        %}selected{% endif %}>{{ option }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                {% endif %}
+                                            </div>
+
+                                            <!-- Button Group -->
+                                            <div class="d-flex gap-2">
+                                                {% if can_go_prev %}
+                                                <button type="submit" name="action" value="prev"
+                                                    class="btn btn-outline-secondary btn-lg" formnovalidate>
+                                                    <i class="fas fa-arrow-left"></i> Previous
+                                                </button>
+                                                {% endif %}
+                                                <button type="submit" name="action" value="next"
+                                                    class="btn btn-primary btn-lg flex-grow-1">
+                                                    {% if step_num == total_steps %}
+                                                    <i class="fas fa-check"></i> Submit & Predict
+                                                    {% else %}
+                                                    <i class="fas fa-arrow-right"></i> Next Step
+                                                    {% endif %}
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="col-md-4 d-none d-md-block">
+                                        <div class="info-panel">
+                                            <h6 class="text-primary mb-3"><i class="fas fa-lightbulb"></i> Did You Know?
+                                            </h6>
+                                            <p class="text-muted small">{{ get_tip(step.id) }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 SecureBank. All rights reserved. | <i class="fas fa-lock"></i> Secure & Private
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
